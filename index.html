@@ -41,11 +41,28 @@
     border-radius: 4px;
   }
   #site-header.scrolled { box-shadow: 0 1px 0 0 rgba(76,141,255,0.18); }
+  .hero-bg {
+    background:
+      linear-gradient(180deg, rgba(12,14,16,0.88) 0%, rgba(12,14,16,0.72) 45%, rgba(12,14,16,0.97) 100%),
+      url('https://images.unsplash.com/photo-1635335874521-7987db781153?q=80&w=2000&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+  }
   .scroll-cue { animation: scrollcue 1.8s ease-in-out infinite; }
   @keyframes scrollcue { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(8px); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
     .scroll-cue { animation: none; }
   }
+  .charge-hover { position: relative; overflow: hidden; }
+  .charge-hover::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: #4C8DFF;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .charge-hover:hover::before { transform: scaleX(1); }
 </style>
 <script type="application/ld+json">
 {
@@ -75,40 +92,48 @@
 <body class="bg-obsidian text-mist antialiased">
 
 <header id="site-header" class="border-b border-line sticky top-0 z-30 bg-obsidian/90 backdrop-blur transition-shadow duration-300">
-  <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-16 md:h-20">
     <a href="#" class="flex items-center gap-2.5 text-paper">
       <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 text-voltage"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.4"/><line x1="8.5" y1="14.5" x2="15" y2="9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       <span class="font-display font-semibold text-[15px] tracking-tight">AMPERE & CO</span>
     </a>
-    <nav class="hidden md:flex items-center gap-8 font-mono text-[13px] text-ash">
+    <nav class="hidden lg:flex items-center gap-8 font-mono text-[13px] text-ash">
       <a href="#services" data-nav-link="services" class="hover:text-paper transition-colors">SERVICES</a>
+      <a href="#why" data-nav-link="why" class="hover:text-paper transition-colors">WHY US</a>
+      <a href="#reviews" data-nav-link="reviews" class="hover:text-paper transition-colors">REVIEWS</a>
       <a href="#pricing" data-nav-link="pricing" class="hover:text-paper transition-colors">PRICING</a>
-      <a href="#faq" class="hover:text-paper transition-colors">FAQ</a>
     </nav>
     <div class="flex items-center gap-3">
-      <a href="tel:+353857614420" class="bg-voltage text-obsidian font-semibold text-sm px-4 py-2 rounded-sm hover:bg-voltage-bright transition-colors">085 761 4420</a>
-      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" class="md:hidden text-paper p-1">
+      <a href="tel:+353857614420" class="group flex items-center gap-2 md:gap-3 bg-voltage hover:bg-voltage-bright transition-colors rounded-sm px-3 md:px-5 py-2 md:py-2.5">
+        <svg viewBox="0 0 24 24" class="h-5 w-5 text-obsidian shrink-0" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1C10.6 21 3 13.4 3 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.2 1z"/></svg>
+        <span class="leading-tight text-left hidden sm:block">
+          <span class="block text-[10px] uppercase font-semibold text-obsidian/70 tracking-wide">Call Now</span>
+          <span class="block text-sm font-bold font-display text-obsidian tracking-tight">085 761 4420</span>
+        </span>
+      </a>
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" class="lg:hidden text-paper p-1">
         <svg id="menu-icon-open" viewBox="0 0 24 24" class="w-6 h-6" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <svg id="menu-icon-close" viewBox="0 0 24 24" class="w-6 h-6 hidden" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
-  <div id="mobile-menu" class="md:hidden hidden border-t border-line px-6 py-5 flex flex-col gap-4 font-mono text-sm text-ash bg-obsidian">
+  <div id="mobile-menu" class="lg:hidden hidden border-t border-line px-5 py-5 flex flex-col gap-4 font-mono text-sm text-ash bg-obsidian">
     <a href="#services" class="mobile-nav-link hover:text-paper transition-colors">SERVICES</a>
+    <a href="#why" class="mobile-nav-link hover:text-paper transition-colors">WHY US</a>
+    <a href="#reviews" class="mobile-nav-link hover:text-paper transition-colors">REVIEWS</a>
     <a href="#pricing" class="mobile-nav-link hover:text-paper transition-colors">PRICING</a>
-    <a href="#faq" class="mobile-nav-link hover:text-paper transition-colors">FAQ</a>
   </div>
 </header>
 
-<section class="relative overflow-hidden border-b border-line">
-  <div class="relative max-w-6xl mx-auto px-6 py-24 md:py-28 grid md:grid-cols-2 gap-16 items-center">
+<section class="hero-bg relative overflow-hidden border-b border-line">
+  <div class="relative max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-28 grid md:grid-cols-2 gap-16 items-center">
     <div>
       <span class="font-mono text-voltage text-xs tracking-widest uppercase">Longford & the Midlands</span>
-      <h1 class="text-paper text-4xl md:text-6xl font-semibold mt-5 leading-[1.08]">Electrical work, done like it's meant to last.</h1>
+      <h1 class="text-paper text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold mt-5 leading-[1.05]">Electrical work, done like it's meant to last.</h1>
       <p class="text-ash text-base md:text-lg mt-6 max-w-xl">EV chargers, panel upgrades, and smart home wiring. Safe Electric registered, fully insured.</p>
-      <div class="flex flex-wrap items-center gap-4 mt-10">
-        <a href="tel:+353857614420" class="bg-voltage text-obsidian font-semibold px-6 py-3 rounded-sm hover:bg-voltage-bright active:scale-[0.98] transition-all">Call 085 761 4420</a>
-        <a href="mailto:hello@ampereandco.ie" class="border border-line text-paper px-6 py-3 rounded-sm hover:border-voltage active:scale-[0.98] transition-all">Book a consultation</a>
+      <div class="flex flex-wrap items-center gap-4 mt-9">
+        <a href="tel:+353857614420" class="bg-voltage text-obsidian font-semibold px-6 py-3.5 rounded-sm hover:bg-voltage-bright active:scale-[0.98] transition-all">Call 085 761 4420</a>
+        <a href="#contact" class="border border-line text-paper px-6 py-3.5 rounded-sm hover:border-voltage active:scale-[0.98] transition-all">Get a free quote</a>
       </div>
     </div>
 
@@ -133,6 +158,11 @@
 
         <line x1="50" y1="270" x2="270" y2="270" stroke="#272B30" stroke-width="1.4"/>
         <text x="160" y="290" text-anchor="middle" fill="#6C7278" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="0.5">RCBO — SAFE ELECTRIC CERTIFIED</text>
+
+        <circle id="hero-pulse" r="3.5" fill="#6EA1FF">
+          <animateMotion dur="2.6s" repeatCount="indefinite" path="M160,76 L160,128 L225,128 L225,158"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="2.6s" repeatCount="indefinite"/>
+        </circle>
       </svg>
     </div>
   </div>
@@ -143,11 +173,11 @@
 </section>
 
 <section class="border-b border-line bg-panel/40">
-  <div class="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 js-stagger">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-8 md:py-10 grid grid-cols-2 md:grid-cols-4 gap-8 js-stagger">
     <div>
       <svg viewBox="0 0 24 24" class="w-4 h-4 text-voltage mb-2" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       <div class="font-mono text-voltage text-xs uppercase tracking-widest">Experience</div>
-      <div class="text-paper text-xl font-display font-semibold mt-2">14 yrs qualified</div>
+      <div class="text-paper text-xl font-display font-semibold mt-2"><span data-count-to="14" data-suffix=" yrs qualified">0 yrs qualified</span></div>
     </div>
     <div>
       <svg viewBox="0 0 24 24" class="w-4 h-4 text-voltage mb-2" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.4"/><line x1="8.5" y1="14.5" x2="15" y2="9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
@@ -168,24 +198,24 @@
         <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
       </div>
       <div class="font-mono text-voltage text-xs uppercase tracking-widest">Reviews</div>
-      <div class="text-paper text-xl font-display font-semibold mt-2">5.0 — 60+</div>
+      <div class="text-paper text-xl font-display font-semibold mt-2"><span data-count-to="5" data-decimals="1">0.0</span> — <span data-count-to="60" data-suffix="+">0</span></div>
     </div>
   </div>
 </section>
 
 <section class="border-b border-line">
-  <div class="max-w-2xl mx-auto px-6 py-16 text-center reveal">
+  <div class="max-w-2xl mx-auto px-5 md:px-8 py-14 md:py-16 text-center reveal">
     <p class="text-lg md:text-xl text-mist leading-relaxed">Old panel. No real idea if the wiring behind the walls is actually safe. An EV on the way and nowhere sorted to charge it.</p>
   </div>
 </section>
 
 <section id="services" class="border-b border-line">
-  <div class="max-w-6xl mx-auto px-6 py-24">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
     <span class="font-mono text-voltage text-xs tracking-widest uppercase">What we do</span>
-    <h2 class="text-paper text-3xl md:text-4xl font-semibold mt-4 max-w-lg">Three things, done properly.</h2>
+    <h2 class="text-paper text-3xl md:text-5xl font-semibold mt-4 max-w-lg leading-tight">Three things, done properly.</h2>
 
     <div class="grid md:grid-cols-3 gap-px bg-line border border-line rounded-card overflow-hidden mt-12 js-stagger">
-      <div class="bg-panel p-8 hover:bg-panel/60 hover:-translate-y-1 transition-all duration-300">
+      <div class="charge-hover bg-panel p-8 hover:bg-panel/60 hover:-translate-y-1 transition-all duration-300">
         <svg viewBox="0 0 40 40" class="w-9 h-9 text-voltage" fill="none" aria-hidden="true">
           <rect x="8" y="6" width="18" height="12" rx="3" stroke="currentColor" stroke-width="1.5"/>
           <circle cx="13" cy="12" r="1.6" fill="currentColor"/>
@@ -195,7 +225,7 @@
         <h3 class="text-paper text-lg font-display font-semibold mt-5">EV charger installation</h3>
         <p class="text-ash text-sm mt-3 leading-relaxed">A 7.4kW smart charger, wired to its own circuit, tested to Irish wiring rules, done in a day. We handle the SEAI grant application so the €300 comes off your bill, not your to-do list. Off-street parking is required for the grant, we check that on the first call.</p>
       </div>
-      <div class="bg-panel p-8 hover:bg-panel/60 hover:-translate-y-1 transition-all duration-300">
+      <div class="charge-hover bg-panel p-8 hover:bg-panel/60 hover:-translate-y-1 transition-all duration-300">
         <svg viewBox="0 0 40 40" class="w-9 h-9 text-voltage" fill="none" aria-hidden="true">
           <rect x="8" y="4" width="24" height="32" rx="3" stroke="currentColor" stroke-width="1.5"/>
           <rect x="13" y="10" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.3"/>
@@ -208,7 +238,7 @@
         <h3 class="text-paper text-lg font-display font-semibold mt-5">Panel & fusebox upgrades</h3>
         <p class="text-ash text-sm mt-3 leading-relaxed">Old rewireable fuseboards get replaced with a modern RCBO board, the upgrade most insurers now expect anyway. Circuits get separated properly instead of six things sharing one fuse. Most jobs are done, tested, and certified in a day.</p>
       </div>
-      <div class="bg-panel p-8 hover:bg-panel/60 hover:-translate-y-1 transition-all duration-300">
+      <div class="charge-hover bg-panel p-8 hover:bg-panel/60 hover:-translate-y-1 transition-all duration-300">
         <svg viewBox="0 0 40 40" class="w-9 h-9 text-voltage" fill="none" aria-hidden="true">
           <path d="M8 20 L20 9 L32 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M12 17 V31 H28 V17" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
@@ -220,42 +250,120 @@
       </div>
     </div>
 
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 js-stagger">
-      <div class="flex items-start gap-3">
-        <span class="font-mono text-voltage text-xs border border-line rounded-pill w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">1</span>
-        <p class="text-sm text-mist leading-snug">Call or fill in the form. We ask about the job, not just book a slot.</p>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6 mt-20 js-stagger">
+      <div class="relative flex flex-col items-start md:items-center md:text-center">
+        <div class="hidden md:block absolute top-7 left-[calc(50%+35px)] w-[calc(100%-70px)] h-px bg-line"><span class="rail-pulse absolute top-1/2 -translate-y-1/2 left-0 w-1.5 h-1.5 rounded-full bg-voltage opacity-0" style="box-shadow:0 0 6px 1px rgba(76,141,255,0.8);"></span></div>
+        <div class="relative mb-5 z-10">
+          <span class="flex items-center justify-center h-14 w-14 rounded-full bg-voltage">
+            <svg viewBox="0 0 24 24" class="h-6 w-6 text-obsidian" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1C10.6 21 3 13.4 3 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.2 1z"/></svg>
+          </span>
+          <span class="absolute -top-1 -right-1 flex items-center justify-center h-6 w-6 rounded-full bg-obsidian border-2 border-panel text-paper text-[10px] font-mono font-bold">01</span>
+        </div>
+        <h3 class="text-paper font-display font-semibold text-lg mb-2">Call</h3>
+        <p class="text-ash text-sm leading-relaxed md:max-w-[200px]">Call or fill in the form. We ask about the job, not just book a slot.</p>
       </div>
-      <div class="flex items-start gap-3">
-        <span class="font-mono text-voltage text-xs border border-line rounded-pill w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">2</span>
-        <p class="text-sm text-mist leading-snug">Free on-site assessment. Fixed price before anything starts.</p>
+      <div class="relative flex flex-col items-start md:items-center md:text-center">
+        <div class="hidden md:block absolute top-7 left-[calc(50%+35px)] w-[calc(100%-70px)] h-px bg-line"><span class="rail-pulse absolute top-1/2 -translate-y-1/2 left-0 w-1.5 h-1.5 rounded-full bg-voltage opacity-0" style="box-shadow:0 0 6px 1px rgba(76,141,255,0.8);"></span></div>
+        <div class="relative mb-5 z-10">
+          <span class="flex items-center justify-center h-14 w-14 rounded-full bg-voltage">
+            <svg viewBox="0 0 24 24" class="h-6 w-6 text-obsidian" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.3-4.3" stroke-linecap="round"/></svg>
+          </span>
+          <span class="absolute -top-1 -right-1 flex items-center justify-center h-6 w-6 rounded-full bg-obsidian border-2 border-panel text-paper text-[10px] font-mono font-bold">02</span>
+        </div>
+        <h3 class="text-paper font-display font-semibold text-lg mb-2">Assess</h3>
+        <p class="text-ash text-sm leading-relaxed md:max-w-[200px]">Free on-site assessment. Fixed price before anything starts.</p>
       </div>
-      <div class="flex items-start gap-3">
-        <span class="font-mono text-voltage text-xs border border-line rounded-pill w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">3</span>
-        <p class="text-sm text-mist leading-snug">Safe Electric certified install, usually finished in a day.</p>
+      <div class="relative flex flex-col items-start md:items-center md:text-center">
+        <div class="hidden md:block absolute top-7 left-[calc(50%+35px)] w-[calc(100%-70px)] h-px bg-line"><span class="rail-pulse absolute top-1/2 -translate-y-1/2 left-0 w-1.5 h-1.5 rounded-full bg-voltage opacity-0" style="box-shadow:0 0 6px 1px rgba(76,141,255,0.8);"></span></div>
+        <div class="relative mb-5 z-10">
+          <span class="flex items-center justify-center h-14 w-14 rounded-full bg-voltage">
+            <svg viewBox="0 0 40 40" class="h-6 w-6 text-obsidian" fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="8" width="12" height="24" rx="2"/><rect x="17" y="13" width="6" height="4" rx="1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="absolute -top-1 -right-1 flex items-center justify-center h-6 w-6 rounded-full bg-obsidian border-2 border-panel text-paper text-[10px] font-mono font-bold">03</span>
+        </div>
+        <h3 class="text-paper font-display font-semibold text-lg mb-2">Install</h3>
+        <p class="text-ash text-sm leading-relaxed md:max-w-[200px]">Safe Electric certified install, usually finished in a day.</p>
       </div>
-      <div class="flex items-start gap-3">
-        <span class="font-mono text-voltage text-xs border border-line rounded-pill w-6 h-6 flex items-center justify-center shrink-0 mt-0.5">4</span>
-        <p class="text-sm text-mist leading-snug">Certification handed over. Grant paperwork filed if it applies.</p>
+      <div class="relative flex flex-col items-start md:items-center md:text-center">
+        <div class="relative mb-5 z-10">
+          <span class="flex items-center justify-center h-14 w-14 rounded-full bg-voltage">
+            <svg viewBox="0 0 40 40" class="h-6 w-6 text-obsidian" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6l11 5v10c0 7.5-5 12.5-11 15-6-2.5-11-7.5-11-15V11l11-5z" stroke-linejoin="round"/><path d="M15 20l3.5 3.5L26 16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="absolute -top-1 -right-1 flex items-center justify-center h-6 w-6 rounded-full bg-obsidian border-2 border-panel text-paper text-[10px] font-mono font-bold">04</span>
+        </div>
+        <h3 class="text-paper font-display font-semibold text-lg mb-2">Certify</h3>
+        <p class="text-ash text-sm leading-relaxed md:max-w-[200px]">Certification handed over. Grant paperwork filed if it applies.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="border-b border-line bg-panel/20">
-  <div class="max-w-6xl mx-auto px-6 py-24">
+<section id="why" class="border-b border-line bg-panel/20">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
+    <span class="font-mono text-voltage text-xs tracking-widest uppercase">Why us</span>
+    <h2 class="text-paper text-3xl md:text-5xl font-semibold mt-4 max-w-lg leading-tight">Nothing here is the industry norm.</h2>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12 js-stagger">
+      <div class="p-6 rounded-card border border-line bg-panel">
+        <svg viewBox="0 0 40 40" class="w-9 h-9 text-voltage mb-5" fill="none" aria-hidden="true"><circle cx="20" cy="13" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M9 33c0-6.5 5-10 11-10s11 3.5 11 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3 class="text-paper text-base font-display font-semibold mb-2">Same electrician, start to finish</h3>
+        <p class="text-ash text-sm leading-relaxed">No subcontracted crews. The person who quotes the job is the person who does it.</p>
+      </div>
+      <div class="p-6 rounded-card border border-line bg-panel">
+        <svg viewBox="0 0 40 40" class="w-9 h-9 text-voltage mb-5" fill="none" aria-hidden="true"><path d="M12 6h16v28l-4-3-4 3-4-3-4 3V6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 15h8M16 21h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3 class="text-paper text-base font-display font-semibold mb-2">Fixed price, no surprises</h3>
+        <p class="text-ash text-sm leading-relaxed">Quoted before we start. What's on the quote is what's on the invoice.</p>
+      </div>
+      <div class="p-6 rounded-card border border-line bg-panel">
+        <svg viewBox="0 0 40 40" class="w-9 h-9 text-voltage mb-5" fill="none" aria-hidden="true"><path d="M11 5h13l6 6v24H11z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M24 5v6h6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 20l3 3 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="text-paper text-base font-display font-semibold mb-2">Grant paperwork handled</h3>
+        <p class="text-ash text-sm leading-relaxed">SEAI applications filed on your behalf. One less form for you to deal with.</p>
+      </div>
+      <div class="p-6 rounded-card border border-line bg-panel">
+        <svg viewBox="0 0 24 24" class="w-9 h-9 text-voltage mb-5" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.4"/><line x1="8.5" y1="14.5" x2="15" y2="9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <h3 class="text-paper text-base font-display font-semibold mb-2">Safe Electric registered</h3>
+        <p class="text-ash text-sm leading-relaxed">Checked against the national register, not just claimed on a webpage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="border-b border-line">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
     <span class="font-mono text-voltage text-xs tracking-widest uppercase">From the job, not a review site</span>
-    <h2 class="text-paper text-3xl md:text-4xl font-semibold mt-4 max-w-lg">What people actually said.</h2>
+    <h2 class="text-paper text-3xl md:text-5xl font-semibold mt-4 max-w-lg leading-tight">What people actually said.</h2>
 
     <div class="grid md:grid-cols-3 gap-6 mt-12 js-stagger">
-      <div class="border border-line rounded-card p-7 bg-panel hover:border-voltage/40 hover:-translate-y-1 transition-all duration-300">
+      <div class="charge-hover border border-line rounded-card p-7 bg-panel hover:border-voltage/40 hover:-translate-y-1 transition-all duration-300">
+        <div class="flex gap-0.5 mb-4" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+        </div>
         <p class="text-mist text-sm leading-relaxed">"Had two other electricians tell me the panel was fine. Ampere found the rewireable fuses were still live behind a board that had been painted over twice. Fixed it in a morning."</p>
         <p class="font-mono text-xs text-ash mt-6">NIAMH — LONGFORD</p>
       </div>
-      <div class="border border-line rounded-card p-7 bg-panel hover:border-voltage/40 hover:-translate-y-1 transition-all duration-300">
+      <div class="charge-hover border border-line rounded-card p-7 bg-panel hover:border-voltage/40 hover:-translate-y-1 transition-all duration-300">
+        <div class="flex gap-0.5 mb-4" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+        </div>
         <p class="text-mist text-sm leading-relaxed">"Booked the EV charger install after buying the car, not before, which apparently most people don't do. Grant paperwork was sorted before the electrician even left."</p>
         <p class="font-mono text-xs text-ash mt-6">PAUL — EDGEWORTHSTOWN</p>
       </div>
-      <div class="border border-line rounded-card p-7 bg-panel hover:border-voltage/40 hover:-translate-y-1 transition-all duration-300">
+      <div class="charge-hover border border-line rounded-card p-7 bg-panel hover:border-voltage/40 hover:-translate-y-1 transition-all duration-300">
+        <div class="flex gap-0.5 mb-4" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-voltage" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6L12 3z"/></svg>
+        </div>
         <p class="text-mist text-sm leading-relaxed">"Wired the smart lighting in during a kitchen renovation instead of after. Saved us from trunking across a wall we'd just painted."</p>
         <p class="font-mono text-xs text-ash mt-6">SARAH & MARK — LONGFORD</p>
       </div>
@@ -263,8 +371,31 @@
   </div>
 </section>
 
+<section class="bg-voltage border-b border-line">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-8 md:py-10">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8">
+      <div class="flex items-center gap-4 text-center md:text-left">
+        <span class="hidden sm:flex items-center justify-center h-14 w-14 rounded-full bg-obsidian shrink-0">
+          <svg viewBox="0 0 40 40" class="h-6 w-6 text-voltage" fill="none"><path d="M11 5h13l6 6v24H11z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M24 5v6h6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </span>
+        <div>
+          <p class="text-obsidian font-display font-semibold text-xl md:text-2xl leading-tight">Applying for the SEAI grant? We file it for you.</p>
+          <p class="text-obsidian/70 text-sm md:text-base mt-1">€300 off a home charger install, paperwork handled same day as the job.</p>
+        </div>
+      </div>
+      <a href="tel:+353857614420" class="flex items-center gap-3 bg-obsidian hover:bg-black transition-colors rounded-sm px-6 py-4 shrink-0">
+        <svg viewBox="0 0 24 24" class="h-6 w-6 text-voltage shrink-0" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1C10.6 21 3 13.4 3 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.2 1z"/></svg>
+        <span class="leading-tight text-left">
+          <span class="block text-[10px] uppercase font-semibold text-ash tracking-wide">Call now</span>
+          <span class="block text-lg font-bold font-display text-paper tracking-tight">085 761 4420</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="pricing" class="border-b border-line">
-  <div class="max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-16">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24 grid md:grid-cols-2 gap-16">
     <div>
       <span class="font-mono text-voltage text-xs tracking-widest uppercase">Pricing</span>
       <h2 class="text-paper text-3xl font-semibold mt-4">No surprises on the invoice.</h2>
@@ -332,24 +463,120 @@
   </div>
 </section>
 
-<section class="border-b border-line">
-  <div class="max-w-2xl mx-auto px-6 py-24 text-center reveal">
-    <h2 class="text-paper text-3xl md:text-4xl font-semibold">Ready when you are.</h2>
-    <p class="text-ash mt-4">Longford and the Midlands. Free assessment, fixed price before we start.</p>
-    <div class="flex flex-wrap items-center justify-center gap-4 mt-10">
-      <a href="tel:+353857614420" class="bg-voltage text-obsidian font-semibold px-6 py-3 rounded-sm hover:bg-voltage-bright active:scale-[0.98] transition-all">Call 085 761 4420</a>
-      <a href="mailto:hello@ampereandco.ie" class="border border-line text-paper px-6 py-3 rounded-sm hover:border-voltage active:scale-[0.98] transition-all">hello@ampereandco.ie</a>
+<section id="contact" class="border-b border-line">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <div>
+      <span class="font-mono text-voltage text-xs tracking-widest uppercase">Get started</span>
+      <h2 class="text-paper text-3xl md:text-5xl font-semibold mt-4 leading-tight">Get your free assessment.</h2>
+      <p class="text-ash text-base md:text-lg mt-4 max-w-md">Takes 30 seconds. We'll call you back today.</p>
+
+      <ul class="space-y-3 mt-8">
+        <li class="flex items-center gap-3 text-sm md:text-base text-mist">
+          <svg viewBox="0 0 24 24" class="h-5 w-5 text-voltage shrink-0" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Free, no-obligation assessment
+        </li>
+        <li class="flex items-center gap-3 text-sm md:text-base text-mist">
+          <svg viewBox="0 0 24 24" class="h-5 w-5 text-voltage shrink-0" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          We call back the same day
+        </li>
+        <li class="flex items-center gap-3 text-sm md:text-base text-mist">
+          <svg viewBox="0 0 24 24" class="h-5 w-5 text-voltage shrink-0" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Fixed price before anything starts
+        </li>
+      </ul>
+
+      <div class="mt-8 pt-8 border-t border-line">
+        <p class="text-ash text-sm mb-2">Prefer to talk it through?</p>
+        <a href="tel:+353857614420" class="inline-flex items-center gap-2 font-display font-semibold text-lg text-paper hover:text-voltage transition-colors">
+          <svg viewBox="0 0 24 24" class="h-5 w-5 text-voltage" fill="currentColor"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.2 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1C10.6 21 3 13.4 3 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.6 1 1 0 01-.2 1z"/></svg>
+          085 761 4420
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-panel border border-line rounded-card p-6 md:p-10">
+      <form id="estimate-form" novalidate>
+        <div id="form-fields" class="space-y-5">
+          <div>
+            <label for="name" class="block text-paper text-sm font-medium mb-2">Full name</label>
+            <input type="text" id="name" name="name" autocomplete="name" class="w-full rounded-sm bg-obsidian border border-line text-paper placeholder-ash px-4 py-3 text-sm focus:outline-none focus:border-voltage" placeholder="Jane Murphy" />
+          </div>
+          <div>
+            <label for="phone" class="block text-paper text-sm font-medium mb-2">Phone number</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" class="w-full rounded-sm bg-obsidian border border-line text-paper placeholder-ash px-4 py-3 text-sm focus:outline-none focus:border-voltage" placeholder="085 123 4567" />
+          </div>
+          <div>
+            <label for="email" class="block text-paper text-sm font-medium mb-2">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" class="w-full rounded-sm bg-obsidian border border-line text-paper placeholder-ash px-4 py-3 text-sm focus:outline-none focus:border-voltage" placeholder="jane@email.com" />
+          </div>
+          <div>
+            <label for="service" class="block text-paper text-sm font-medium mb-2">Service needed</label>
+            <select id="service" name="service" class="w-full rounded-sm bg-obsidian border border-line text-paper px-4 py-3 text-sm focus:outline-none focus:border-voltage">
+              <option value="" class="bg-obsidian">Select a service</option>
+              <option value="ev" class="bg-obsidian">EV charger installation</option>
+              <option value="panel" class="bg-obsidian">Panel & fusebox upgrade</option>
+              <option value="smart" class="bg-obsidian">Smart home wiring</option>
+              <option value="unsure" class="bg-obsidian">Not sure yet</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full bg-voltage hover:bg-voltage-bright active:scale-[0.98] transition-all text-obsidian font-display font-semibold text-base px-6 py-3.5 rounded-sm">
+            Get my free assessment
+          </button>
+          <p class="text-ash text-xs text-center">No spam. We only use this to get back to you about your job.</p>
+        </div>
+
+        <div id="form-success" class="hidden text-center py-8">
+          <span class="inline-flex items-center justify-center h-14 w-14 rounded-full bg-voltage mb-4">
+            <svg viewBox="0 0 24 24" class="h-7 w-7 text-obsidian" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3 class="text-paper font-display font-semibold text-xl mb-2">Got it.</h3>
+          <p id="form-success-message" class="text-ash text-sm"></p>
+        </div>
+      </form>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4">
-    <div class="flex items-center gap-2.5 text-ash">
-      <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.4"/><line x1="8.5" y1="14.5" x2="15" y2="9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-      <span class="font-mono text-xs">AMPERE & CO</span>
+<footer class="pt-16 md:pt-20">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 md:pb-16">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2.5 mb-4">
+          <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 text-voltage"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.4"/><line x1="8.5" y1="14.5" x2="15" y2="9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span class="font-display font-semibold text-paper text-lg">AMPERE & CO</span>
+        </div>
+        <p class="text-ash text-sm leading-relaxed max-w-sm mb-4">EV charger installation, panel upgrades, and smart home wiring. Same electrician start to finish, fixed price, no surprises.</p>
+        <p class="font-mono text-ash text-xs uppercase tracking-wide">Safe Electric registered — fully insured</p>
+      </div>
+      <div>
+        <h4 class="font-display text-paper text-sm font-semibold tracking-wide mb-4">Service area</h4>
+        <ul class="space-y-2 text-ash text-sm">
+          <li>Longford Town</li>
+          <li>Edgeworthstown</li>
+          <li>Granard</li>
+          <li>Ballymahon</li>
+          <li>Lanesborough</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display text-paper text-sm font-semibold tracking-wide mb-4">Quick links</h4>
+        <ul class="space-y-2 text-ash text-sm">
+          <li><a href="#services" class="hover:text-voltage transition-colors">Services</a></li>
+          <li><a href="#why" class="hover:text-voltage transition-colors">Why us</a></li>
+          <li><a href="#reviews" class="hover:text-voltage transition-colors">Reviews</a></li>
+          <li><a href="#pricing" class="hover:text-voltage transition-colors">Pricing</a></li>
+        </ul>
+      </div>
     </div>
-    <span class="font-mono text-xs text-ash">SAFE ELECTRIC REGISTERED — LONGFORD & THE MIDLANDS</span>
+  </div>
+  <div class="border-t border-line">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="font-mono text-ash text-xs text-center sm:text-left">© 2026 AMPERE & CO. ALL RIGHTS RESERVED.</p>
+      <p class="font-mono text-ash text-xs text-center">
+        PORTFOLIO CONCEPT BY <a href="mailto:hello@solidify.ie" class="hover:text-voltage transition-colors">SOLIDIFY</a>
+      </p>
+      <p class="font-mono text-ash text-xs">LONGFORD & THE MIDLANDS</p>
+    </div>
   </div>
 </footer>
 
@@ -357,6 +584,12 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hero SMIL pulse doesn't respect prefers-reduced-motion on its own — remove it manually
+  if (prefersReduced) {
+    const heroPulse = document.getElementById('hero-pulse');
+    if (heroPulse) heroPulse.remove();
+  }
 
   if (!prefersReduced && window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
@@ -374,7 +607,35 @@
         scrollTrigger: { trigger: group, start: 'top 88%' },
       });
     });
+
+    // Rail pulse — current flowing along the process line
+    document.querySelectorAll('.rail-pulse').forEach((dot, i) => {
+      gsap.timeline({
+        repeat: -1, repeatDelay: 1, delay: i * 0.4,
+        scrollTrigger: { trigger: dot, start: 'top 90%' },
+      })
+        .fromTo(dot, { left: '0%', opacity: 0 }, { opacity: 1, duration: 0.2 })
+        .to(dot, { left: '100%', duration: 1.6, ease: 'power1.inOut' }, 0)
+        .to(dot, { opacity: 0, duration: 0.2 }, 1.4);
+    });
   }
+
+  // Stat count-up
+  document.querySelectorAll('[data-count-to]').forEach((el) => {
+    const target = parseFloat(el.dataset.countTo);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const suffix = el.dataset.suffix || '';
+    if (prefersReduced || !window.gsap || !window.ScrollTrigger) {
+      el.textContent = target.toFixed(decimals) + suffix;
+      return;
+    }
+    const counter = { val: 0 };
+    gsap.to(counter, {
+      val: target, duration: 1.4, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+      onUpdate: () => { el.textContent = counter.val.toFixed(decimals) + suffix; },
+    });
+  });
 
   const header = document.getElementById('site-header');
   window.addEventListener('scroll', () => {
@@ -460,11 +721,43 @@
         }
       });
     }, { rootMargin: '-45% 0px -45% 0px' });
-    ['services', 'pricing'].forEach((id) => {
+    ['services', 'why', 'reviews', 'pricing'].forEach((id) => {
       const section = document.getElementById(id);
       if (section) spyObserver.observe(section);
     });
   }
+
+  // Lead form validation
+  (function () {
+    const form = document.getElementById('estimate-form');
+    if (!form) return;
+    const fields = document.getElementById('form-fields');
+    const success = document.getElementById('form-success');
+    const successMsg = document.getElementById('form-success-message');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const service = document.getElementById('service').value;
+
+      const missing = [];
+      if (!name) missing.push('Full name');
+      if (!phone) missing.push('Phone number');
+      if (!email) missing.push('Email address');
+      if (!service) missing.push('Service needed');
+
+      if (missing.length > 0) {
+        alert('Please fill out the following before submitting:\n\n' + missing.join('\n'));
+        return;
+      }
+
+      fields.classList.add('hidden');
+      success.classList.remove('hidden');
+      successMsg.textContent = 'Thanks, ' + name.split(' ')[0] + '. We will call you at ' + phone + ' within one business day.';
+    });
+  })();
 </script>
 
 </body>
